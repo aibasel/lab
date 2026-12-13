@@ -55,8 +55,9 @@ to skip their tests locally.
     wget http://fai.cs.uni-saarland.de/hoffmann/ff/FF-v2.3.tgz
     tar -xzvf FF-v2.3.tgz
     cd FF-v2.3/
-    # GCC 10 and newer need -fcommon to compile FF.
-    make -j ADDONS=-fcommon
+    # GCC 10 and newer need -fcommon and GCC 14 and newer need -fpermissive
+    # to compile FF.
+    make -j ADDONS="-fcommon -fpermissive"
 
 and add the resulting `ff` binary to your `PATH`. Now you can run the example FF experiment with `tox -e ff`.
 
