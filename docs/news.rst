@@ -1,6 +1,17 @@
 Changelog
 =========
 
+next (unreleased)
+-----------------
+
+Lab
+^^^
+* LocalEnvironment: hand out runs to the worker processes one at a time
+  again. The default chunking of ``multiprocessing.Pool`` could leave a
+  long tail of runs on a single core at the end of an experiment
+  (Jendrik Seipp, thanks to Michael Katz for reporting the issue).
+
+
 v8.11 (2026-11-10)
 ------------------
 

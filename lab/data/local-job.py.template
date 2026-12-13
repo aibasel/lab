@@ -53,7 +53,10 @@ def process_task(task_id):
 def main():
     pool = multiprocessing.Pool(processes=%(processes)d)
     num_tasks = len(SHUFFLED_TASK_IDS)
-    result = pool.map_async(process_task, range(1, num_tasks + 1))
+    # Use chunksize=1 so that each worker fetches the next run as soon as it is
+    # free. With the default chunksize, a worker can be left with a long chunk of
+    # runs at the end while the other workers are idle.
+    result = pool.map_async(process_task, range(1, num_tasks + 1), chunksize=1)
     try:
         # Use "timeout" to fix passing KeyboardInterrupts from children
         # (see https://stackoverflow.com/questions/1408356).
